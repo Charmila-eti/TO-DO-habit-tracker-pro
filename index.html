@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🌸 Habit Tracker Pro</h1>
+    <p class="quote" id="quote"></p>
+
+    <div class="dashboard">
+      <div class="card">
+        <h3>💰 Coins</h3>
+        <p><span id="coins">0</span></p>
+        <p>Level: <span id="level">1</span></p>
+      </div>
+
+      <div class="card">
+        <h3>💧 Water</h3>
+        <p><span id="waterCount">0</span> Glasses</p>
+        <div class="water-buttons">
+          <button onclick="drinkWater()">+ Add</button>
+          <button onclick="removeWater()">- Remove</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📊 Progress</h3>
+        <progress id="progressBar" value="0" max="100"></progress>
+        <p id="progressText">0%</p>
+        <p>Total: <span id="totalHabits">0</span></p>
+      </div>
+
+      <div class="card">
+        <h3>🎨 Theme</h3>
+        <button onclick="toggleTheme()">Toggle Mode</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>➕ Add New Habit</h3>
+      <input type="text" id="habitInput" placeholder="Enter habit name...">
+      <select id="category">
+        <option value="Health">🌿 Health</option>
+        <option value="Study">📚 Study</option>
+        <option value="Work">💼 Work</option>
+        <option value="School">🏫 School</option>
+        <option value="Business">💼 Business</option>
+        <option value="Personal">✨ Personal</option>
+        <option value="Finance">💵 Finance</option>
+      </select>
+      <input type="date" id="habitDate">
+      <button onclick="addHabit()">Add Habit</button>
+      <button id="voiceBtn" onclick="startVoice()">🎤 Voice</button>
+    </div>
+
+    <div class="card">
+      <input type="text" id="searchHabit" placeholder="Search habits..." onkeyup="searchHabit()">
+    </div>
+
+    <div id="habitList"></div>
+
+    <div class="card">
+      <h3>📝 Daily Journal</h3>
+      <input type="hidden" id="journalId">
+      <input type="text" id="journalTask" placeholder="Task completed today...">
+      <input type="text" id="journalPurpose" placeholder="Purpose/Reason...">
+      <input type="text" id="journalGoal" placeholder="Goal for tomorrow...">
+      <textarea id="journalText" placeholder="How was your day? Write details..."></textarea>
+      <select id="mood">
+        <option value="">Select Mood</option>
+        <option value="😄 Great">😄 Great</option>
+        <option value="🙂 Good">🙂 Good</option>
+        <option value="😐 Okay">😐 Okay</option>
+        <option value="😔 Bad">😔 Bad</option>
+        <option value="😡 Terrible">😡 Terrible</option>
+      </select>
+      <button onclick="saveJournal()" id="saveJournalBtn">Save Journal</button>
+      <button onclick="cancelEdit()" id="cancelBtn" style="display:none; background: linear-gradient(135deg, #ffb3b3, #ff9999);">Cancel Edit</button>
+    </div>
+
+    <div class="card">
+      <h3>📖 Journal History</h3>
+      <div id="journalHistory"></div>
+      <button onclick="clearJournalHistory()" style="background: linear-gradient(135deg, #ffb3b3, #ff9999);">Clear All History</button>
+    </div>
+
+    <div class="pet">🐰 Keep going!</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
